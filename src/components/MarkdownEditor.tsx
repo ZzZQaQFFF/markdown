@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { 
   Copy, 
@@ -31,11 +31,8 @@ import {
   Image,
   Heading,
   Table,
-  Save,
-  Settings,
   Moon,
-  Sun,
-  Palette
+  Sun
 } from 'lucide-react';
 import { toast } from 'sonner';
 import 'highlight.js/styles/github-dark.css';
@@ -492,15 +489,16 @@ ${previewElement.innerHTML}
                           {children}
                         </blockquote>
                       ),
-                      code: ({ inline, children, ...props }) => (
-                        inline ? (
-                          <code className="rounded bg-muted px-1 py-0.5 font-mono text-sm" {...props}>
+                      code: (props: any) => {
+                        const { inline, children, ...rest } = props
+                        return inline ? (
+                          <code className="rounded bg-muted px-1 py-0.5 font-mono text-sm" {...rest}>
                             {children}
                           </code>
                         ) : (
-                          <code {...props}>{children}</code>
+                          <code {...rest}>{children}</code>
                         )
-                      ),
+                      },
                       table: ({ children }) => (
                         <div className="mb-4 overflow-x-auto">
                           <table className="w-full border-collapse border border-border">
